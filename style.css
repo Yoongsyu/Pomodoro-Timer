@@ -1,0 +1,224 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --clr-focus:  #ff6b6b;
+  --clr-short:  #4ecdc4;
+  --clr-long:   #a29bfe;
+  --clr-accent: var(--clr-focus);
+
+  --glass-bg:   rgba(255, 255, 255, 0.10);
+  --glass-border: rgba(255, 255, 255, 0.20);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+  --blur: blur(16px);
+
+  --font: 'Outfit', sans-serif;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== Background ===== */
+body {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font);
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  overflow: hidden;
+}
+
+/* Ambient blobs */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+  transition: background var(--transition);
+}
+body::before {
+  width: 500px; height: 500px;
+  top: -120px; left: -120px;
+  background: var(--clr-accent);
+}
+body::after {
+  width: 400px; height: 400px;
+  bottom: -100px; right: -100px;
+  background: var(--clr-long);
+}
+
+/* ===== Glass Card ===== */
+.glass-card {
+  width: min(420px, 94vw);
+  padding: 2.5rem 2rem 2rem;
+  border-radius: 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Header ===== */
+#title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+#subtitle {
+  font-size: 0.85rem;
+  font-weight: 300;
+  opacity: 0.6;
+  text-align: center;
+  margin-top: 0.3rem;
+}
+
+/* ===== Mode Nav ===== */
+#mode-nav {
+  display: flex;
+  gap: 0.5rem;
+  background: rgba(0,0,0,0.2);
+  padding: 5px;
+  border-radius: 999px;
+}
+
+.mode-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.55);
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.mode-btn:hover { color: #fff; }
+.mode-btn.active {
+  background: var(--clr-accent);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+
+/* ===== Progress Ring ===== */
+#ring-wrapper {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#progress-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+#ring-bg {
+  fill: none;
+  stroke: rgba(255,255,255,0.08);
+  stroke-width: 10;
+}
+
+#ring-fill {
+  fill: none;
+  stroke: var(--clr-accent);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 553;   /* 2π × 88 ≈ 553 */
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.9s linear, stroke var(--transition);
+  filter: drop-shadow(0 0 6px var(--clr-accent));
+}
+
+/* ===== Time Display ===== */
+#time-display {
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1;
+  user-select: none;
+}
+#colon {
+  animation: blink 1s step-start infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ===== Session Label ===== */
+#session-label {
+  font-size: 0.78rem;
+  font-weight: 400;
+  opacity: 0.5;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Controls ===== */
+#controls {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.ctrl-btn {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50%;
+  color: rgba(255,255,255,0.75);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  width: 52px;
+  height: 52px;
+}
+.ctrl-btn svg { width: 20px; height: 20px; }
+.ctrl-btn:hover {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  transform: scale(1.08);
+}
+.ctrl-btn:active { transform: scale(0.95); }
+
+.ctrl-btn.primary {
+  width: 68px;
+  height: 68px;
+  background: var(--clr-accent);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+}
+.ctrl-btn.primary svg { width: 26px; height: 26px; }
+.ctrl-btn.primary:hover {
+  background: var(--clr-accent);
+  filter: brightness(1.15);
+  transform: scale(1.1);
+}
+
+/* ===== Mode colour switches ===== */
+body.mode-short  { --clr-accent: var(--clr-short); }
+body.mode-long   { --clr-accent: var(--clr-long);  }
+
+/* ===== Responsive ===== */
+@media (max-width: 400px) {
+  #time-display { font-size: 3.2rem; }
+  #ring-wrapper { width: 180px; height: 180px; }
+}
